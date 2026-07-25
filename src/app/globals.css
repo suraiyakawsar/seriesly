@@ -1,0 +1,193 @@
+/* stylelint-disable at-rule-no-unknown */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* stylelint-enable at-rule-no-unknown */
+
+/* === ROOT THEME (DEFAULT: GREEN) === */
+:root {
+  --bg: #ffffff;
+  --text: #1a2a22;
+
+  /* GREEN ACCENT (default theme) */
+  --accent: #22c55e;
+  --accent-soft: rgba(34, 197, 94, 0.25);
+
+  --text-muted: rgba(26, 42, 34, 0.65);
+  --card: #ffffff;
+  --border: rgba(34, 197, 94, 0.2);
+  --surface: #f8fafc;
+}
+
+/* === DARK MODE (NEUTRAL) === */
+.dark {
+  --bg: #020617;
+  --text: #fdf8ef;
+
+  /* neutral blue accent */
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.25);
+
+  --text-muted: rgba(253, 248, 239, 0.6);
+  --card: #020617;
+  --border: rgba(253, 248, 239, 0.15);
+  --surface: #020617;
+}
+
+/* === PINK THEME (EXPLICIT ONLY) === */
+:root[class~="pink"] {
+  /* PURE DARK FOUNDATION */
+  --bg: #030104;
+  --surface: #05010a;
+  --card: #07020d;
+
+  /* TEXT (only light thing) */
+  --text: #ffd6e8;
+  --text-muted: rgba(255, 214, 232, 0.55);
+
+  /* PINK ACCENT */
+  --accent: #ff4d9d;
+  --accent-soft: rgba(255, 77, 157, 0.35);
+
+  /* BORDERS (subtle, not gray) */
+  --border: rgba(255, 77, 157, 0.18);
+}
+
+/* === GLOBAL BASELINE === */
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Enforce inheritance (prevents random black text) */
+* {
+  color: inherit;
+}
+
+/* Selection */
+::selection {
+  background: var(--accent);
+  color: white;
+}
+
+/* === TYPOGRAPHY === */
+.text-muted {
+  color: var(--text-muted);
+}
+
+/* Tape counter */
+.tape-counter {
+  font-family: var(--font-jbmono);
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* === GUIDE STRIP === */
+.guide-tick {
+  height: 6px;
+  border-radius: 1px;
+  background: var(--border);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.guide-tick[data-watched="true"] {
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-soft);
+}
+
+/* === INPUT === */
+.input {
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.6rem;
+  background: transparent;
+  border: 1px solid var(--border);
+  outline: none;
+  color: inherit;
+}
+
+.input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+/* === BUTTONS === */
+.btn {
+  @apply transition-all duration-200 ease-out;
+  color: inherit;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  color: inherit;
+  box-shadow: 0 8px 30px var(--accent-soft);
+}
+
+/* === CARDS === */
+.card {
+  @apply transition-all duration-200 ease-out;
+  color: inherit;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  color: inherit;
+  box-shadow: 0 10px 40px var(--accent-soft);
+}
+
+/* === LINKS === */
+a {
+  color: inherit;
+  @apply transition-colors;
+}
+
+a:not(.btn):hover {
+  color: var(--accent);
+}
+
+/* === FOCUS STATES === */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* === REDUCED MOTION === */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bounce-subtle {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+.animate-bounce-subtle {
+  animation: bounce-subtle 0.6s ease-in-out 2;
+}
