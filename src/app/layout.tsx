@@ -8,6 +8,7 @@ import { ListProvider } from "@/app/context/ListContext";
 // @ts-ignore: Allow side-effect CSS import when type declarations are not present
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -27,7 +28,7 @@ const jbmono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Seriesly. — your show tracker",
+  title: "Serieslybro. — your show tracker",
   description: "Track what you're watching, one episode at a time.",
 };
 

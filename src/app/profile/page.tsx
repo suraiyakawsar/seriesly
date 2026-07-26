@@ -731,7 +731,7 @@ function EmptyProfileState({
             {displayName[0]?.toUpperCase() ?? "?"}
           </span>
           <p className="text-xs uppercase tracking-widest text-[var(--accent)] font-mono">
-            Welcome to Seriesly
+            Welcome to Seriesly, Bro
           </p>
           <h1 className="font-display italic text-4xl">{displayName}</h1>
           <p className="text-sm text-[var(--text)]/70">

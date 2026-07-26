@@ -170,7 +170,7 @@ export default function HomePageClient({
         <div className="max-w-6xl mx-auto grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
           <div className="space-y-6">
             <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--accent)]">
-              Seriesly Roulette
+              Seriesly Bro, Roulette
             </p>
 
             <div className="space-y-3">
@@ -349,11 +349,11 @@ export default function HomePageClient({
         </div>
 
         <h2 className="mt-4 text-2xl md:text-3xl font-semibold tracking-tight">
-          Keep Seriesly Free & Fast
+          Keep SerieslyBro. Free & Fast
         </h2>
         <p className="mx-auto mt-2 max-w-lg text-sm md:text-base text-[var(--text)]/75">
-          Seriesly runs without ads. If this tool saved you time picking what to
-          watch, support its development.
+          SerieslyBro. runs without ads. If this tool saved you time picking
+          what to watch, support its development.
         </p>
 
         {/* Amount Selector */}

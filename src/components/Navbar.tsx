@@ -97,7 +97,7 @@ export default function NavbarClient({ initialUser }: NavbarClientProps) {
           href="/"
           className="font-display italic text-[var(--text)] text-2xl tracking-tight group flex items-center gap-0.5"
         >
-          <span>Seriesly</span>
+          <span>SerieslyBro.</span>
           <span className="text-[var(--accent)] not-italic inline-block transition-transform group-hover:scale-125">
             .
           </span>
