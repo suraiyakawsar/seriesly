@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import { ListProvider } from "@/app/context/ListContext";
 // @ts-ignore: Allow side-effect CSS import when type declarations are not present
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
