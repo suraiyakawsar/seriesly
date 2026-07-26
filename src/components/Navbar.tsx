@@ -288,7 +288,7 @@ export default function NavbarClient({ initialUser }: NavbarClientProps) {
               </Link>
               <Link
                 href="/signup"
-                className="flex items-center gap-1.5 px-4 py-1.5 text-sm rounded-full bg-[var(--accent)] text-white font-medium hover:opacity-90 active:scale-95 transition-all shadow-sm"
+                className="btn flex items-center gap-1.5 px-4 py-1.5 text-sm rounded-full bg-[var(--accent)] text-[var(--text)] font-medium hover:opacity-90 active:scale-95 transition-all shadow-sm"
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Sign up</span>

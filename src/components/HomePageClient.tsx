@@ -164,7 +164,7 @@ export default function HomePageClient({
   };
 
   return (
-    <main className="space-y-16 py-10 md:py-14">
+    <main className="space-y-16 pt-10 md:pt-14">
       {/* Hero / Roulette Section */}
       <section className="px-0 md:px-2" ref={wheelSectionRef}>
         <div className="max-w-6xl mx-auto grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
@@ -190,7 +190,7 @@ export default function HomePageClient({
                 </strong>
               </span>
               {rouletteItems.length < 2 && (
-                <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-2 text-xs text-amber-300">
+                <span className="rounded-full border border-amber-200 bg-amber-50 px-4 py-2 text-xs text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300">
                   Add at least 2 shows to spin
                 </span>
               )}
@@ -255,7 +255,7 @@ export default function HomePageClient({
             <button
               type="button"
               onClick={addManualTitle}
-              className="h-11 shrink-0 rounded-2xl bg-[var(--accent)] px-5 text-sm font-medium text-black transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+              className="h-11 shrink-0 rounded-2xl bg-[var(--accent)] px-5 text-sm font-medium text-[var(--text)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
               disabled={!manualTitle.trim()}
             >
               Add Title
@@ -313,7 +313,7 @@ export default function HomePageClient({
             <button
               type="button"
               onClick={triggerSpinFromUI}
-              className="rounded-full bg-[var(--accent)] px-5 py-2 text-xs font-semibold text-black transition-opacity hover:opacity-90"
+              className="rounded-full bg-[var(--accent)] px-5 py-2 text-xs font-semibold text-[var(--text)] transition-opacity hover:opacity-90"
             >
               Jump to Wheel ↑
             </button>
@@ -342,48 +342,128 @@ export default function HomePageClient({
         />
       </section>
 
-      {/* Enhanced Support Section */}
-      <section className="max-w-3xl mx-auto rounded-3xl border border-[var(--border)] bg-gradient-to-b from-[var(--surface)]/90 to-[var(--bg)] p-8 text-center shadow-xl md:p-12">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--accent)]/10 text-2xl">
-          ☕
+      {/* ✨ Ko‑fi Support Section */}
+      <section className="max-w-6xl mx-auto rounded-3xl border border-[var(--border)] bg-[var(--bg)] text-[var(--text)] p-8 text-center shadow-2xl md:p-12 relative overflow-hidden">
+        {/* Decorative glow orbs */}
+        <div className="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[var(--accent)] opacity-10 blur-3xl" />
+        <div className="absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-purple-500 opacity-10 blur-3xl" />
+
+        <div className="relative z-10">
+          {/* Animated icon */}
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[var(--accent)]/10 text-[var(--accent)] backdrop-blur-sm border border-[var(--accent)]/20 animate-float">
+            <span className="text-3xl">☕</span>
+          </div>
+
+          <h2 className="mt-6 text-3xl md:text-4xl font-bold tracking-tight bg-gradient-to-r from-white via-[var(--accent)] to-white bg-clip-text text-transparent">
+            Keep SerieslyBro. Free & Fast
+          </h2>
+          <p className="mx-auto mt-3 max-w-lg text-sm md:text-base text-[var(--text)]/70">
+            Zero ads, zero distractions. If this tool saved you time picking
+            what to watch, consider fueling its development with a coffee.
+          </p>
+
+          {/* Amount Selector – now labelled as "Pick your vibe"
+          <div className="mt-8">
+            <p className="text-xs uppercase tracking-widest text-white/30 mb-3">
+              Pick your vibe
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              {[3, 5, 10].map((amount) => (
+                <button
+                  key={amount}
+                  type="button"
+                  onClick={() => setSelectedCoffeeAmount(amount)}
+                  className={`group relative rounded-2xl border px-6 py-2.5 text-sm font-semibold transition-all duration-200 ${
+                    selectedCoffeeAmount === amount
+                      ? "border-[var(--accent)] bg-[var(--accent)] text-black shadow-[0_0_20px_rgba(var(--accent-rgb),0.3)] scale-105"
+                      : "border-white/20 bg-white/5 text-white/80 hover:border-white/40 hover:bg-white/10 hover:scale-105"
+                  }`}
+                >
+                  ${amount}
+                  {selectedCoffeeAmount === amount && (
+                    <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-green-400 text-[10px] text-black">
+                      ✓
+                    </span>
+                  )}
+                </button>
+              ))}
+            </div>
+          </div> */}
+
+          {/* Impact message – playful feedback
+          <p className="mt-4 text-xs text-white/50">
+            {selectedCoffeeAmount === 1 && "☕ A quick pick‑me‑up"}
+            {selectedCoffeeAmount === 5 && "☕☕ That’s a solid brew"}
+            {selectedCoffeeAmount === 10 && "☕☕☕ You’re a legend!"}
+          </p> */}
+
+          {/* Main CTA – updated for Ko‑fi */}
+          <a
+            href="https://ko-fi.com/suraiyakawsar"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[var(--accent)] to-yellow-400 px-8 py-4 text-sm font-semibold text-black shadow-lg transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(var(--accent-rgb),0.4)] active:scale-[0.97] relative overflow-hidden group"
+          >
+            <span className="relative z-10 flex items-center gap-2 text-black group-hover:text-white transition-colors duration-300">
+              <span>☕ Buy me a coffee on Ko‑fi</span>
+              <span className="text-xs opacity-75 transition-transform duration-300 group-hover:translate-x-1">
+                →
+              </span>
+            </span>
+            {/* No overlay – the background stays bright */}
+          </a>
+
+          {/* Small disclaimer – sets the right expectation */}
+          <p className="mt-3 text-[11px] text-[var(--text)]/50">
+            You'll choose the amount on Ko‑fi, every cup counts! ☕
+          </p>
+
+          {/* Trust badges */}
+          <div className="mt-6 flex items-center justify-center gap-4 text-xs text-[var(--text)]/40">
+            <span className="flex items-center gap-1">
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-green-400" />
+              No ads ever
+            </span>
+            <span>•</span>
+            <span className="flex items-center gap-1">
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-blue-400" />
+              One‑time support
+            </span>
+            <span>•</span>
+            <span className="flex items-center gap-1">
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-yellow-400" />
+              Your choice
+            </span>
+          </div>
         </div>
-
-        <h2 className="mt-4 text-2xl md:text-3xl font-semibold tracking-tight">
-          Keep SerieslyBro. Free & Fast
-        </h2>
-        <p className="mx-auto mt-2 max-w-lg text-sm md:text-base text-[var(--text)]/75">
-          SerieslyBro. runs without ads. If this tool saved you time picking
-          what to watch, support its development.
-        </p>
-
-        {/* Amount Selector */}
-        <div className="mt-6 flex items-center justify-center gap-3">
-          {[3, 5, 10].map((amount) => (
-            <button
-              key={amount}
-              type="button"
-              onClick={() => setSelectedCoffeeAmount(amount)}
-              className={`rounded-2xl border px-4 py-2 text-sm font-semibold transition-all ${
-                selectedCoffeeAmount === amount
-                  ? "border-[var(--accent)] bg-[var(--accent)] text-black shadow-md scale-105"
-                  : "border-[var(--border)] bg-[var(--bg)] text-[var(--text)]/80 hover:border-[var(--text)]/40"
-              }`}
-            >
-              ${amount}
-            </button>
-          ))}
-        </div>
-
-        <a
-          href={`https://buymeacoffee.com/YOUR_LINK?amount=${selectedCoffeeAmount}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-8 py-3.5 text-sm font-semibold text-[var(--text)] shadow-lg transition-transform hover:scale-[1.02] active:scale-[0.98]"
-        >
-          <span>Support with ${selectedCoffeeAmount}</span>
-          <span className="text-xs opacity-75">→</span>
-        </a>
       </section>
+
+      {/* ✨ Footer */}
+      <footer className="max-w-6xl mx-auto py-6 border-t border-[var(--border)]/40">
+        <div className="flex flex-col items-center justify-between gap-4 px-4 py-4 md:flex-row md:px-0">
+          <p className="text-xs text-[var(--text)]/40">
+            © {new Date().getFullYear()} SerieslyBro. - Built by Raya for
+            bingers, by a binger.
+          </p>
+
+          <div className="flex items-center gap-4 text-xs text-[var(--text)]/30">
+            <span className="flex items-center gap-1.5">
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+              No tracking
+            </span>
+            <span className="opacity-30">·</span>
+            <span className="flex items-center gap-1.5">
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+              Open source
+            </span>
+            <span className="opacity-30">·</span>
+            <span className="flex items-center gap-1.5">
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+              ☕ Powered
+            </span>
+          </div>
+        </div>
+      </footer>
     </main>
   );
 }

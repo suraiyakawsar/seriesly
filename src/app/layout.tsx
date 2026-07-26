@@ -64,8 +64,8 @@ export default async function RootLayout({
           themes={["light", "dark", "pink"]}
         >
           <Navbar initialUser={user} />
-          <main className="max-w-6xl mx-auto px-4 sm:px-6 pb-24">
-            <ListProvider> {children}</ListProvider>
+          <main className="max-w-6xl mx-auto px-4 sm:px-6">
+            <ListProvider>{children}</ListProvider>
           </main>
         </ThemeProvider>
       </body>
