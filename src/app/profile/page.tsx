@@ -616,7 +616,7 @@ function StatusBar({
   );
 }
 
-export function ActivityRow({
+function ActivityRow({
   tmdbId,
   title,
   year,
