@@ -378,7 +378,7 @@ export default function HomePageClient({
           href={`https://buymeacoffee.com/YOUR_LINK?amount=${selectedCoffeeAmount}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-8 py-3.5 text-sm font-semibold text-black shadow-lg transition-transform hover:scale-[1.02] active:scale-[0.98]"
+          className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-8 py-3.5 text-sm font-semibold text-[var(--text)] shadow-lg transition-transform hover:scale-[1.02] active:scale-[0.98]"
         >
           <span>Support with ${selectedCoffeeAmount}</span>
           <span className="text-xs opacity-75">→</span>
