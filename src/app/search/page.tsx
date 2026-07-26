@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import ShowCard from "@/components/ShowCard";
-import { Sparkles, Search as SearchIcon, Filter, X } from "lucide-react";
+import { LuFilter, LuSparkles, LuX, LuSearch } from "react-icons/lu";
 
 type Result = {
   id: number;
@@ -114,7 +114,7 @@ export default function SearchPage() {
               : "border border-[var(--border)] bg-[var(--card,#ffffff)] text-[var(--text-muted)] hover:text-[var(--text)]"
           }`}
         >
-          <Sparkles
+          <LuSparkles
             className={`w-3.5 h-3.5 ${isVibeSearch ? "animate-pulse" : ""}`}
           />
           <span>
@@ -125,7 +125,7 @@ export default function SearchPage() {
 
       <form onSubmit={handleSearch} className="mb-6">
         <div className="relative flex items-center">
-          <SearchIcon className="absolute left-4 w-5 h-5 text-[var(--text-muted)]" />
+          <LuSearch className="absolute left-4 w-5 h-5 text-[var(--text-muted)]" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -148,7 +148,7 @@ export default function SearchPage() {
       {!isVibeSearch && (
         <div className="mb-8 space-y-2">
           <div className="flex items-center gap-2 text-xs text-[var(--text-muted)] font-medium">
-            <Filter className="w-3.5 h-3.5" />
+            <LuFilter className="w-3.5 h-3.5" />
             <span>Filter by Genre</span>
             {selectedGenre && (
               <button
@@ -156,7 +156,7 @@ export default function SearchPage() {
                 onClick={() => toggleGenre(selectedGenre)}
                 className="text-[var(--accent)] hover:underline flex items-center gap-0.5 ml-2 cursor-pointer"
               >
-                <X className="w-3 h-3" /> Clear filter
+                <LuX className="w-3 h-3" /> Clear filter
               </button>
             )}
           </div>
@@ -187,7 +187,7 @@ export default function SearchPage() {
         <div className="text-center py-12">
           <p className="text-sm text-[var(--text-muted)] animate-pulse flex items-center justify-center gap-2">
             {isVibeSearch && (
-              <Sparkles className="w-4 h-4 text-purple-500 animate-spin" />
+              <LuSparkles className="w-4 h-4 text-purple-500 animate-spin" />
             )}
             {isVibeSearch
               ? "Analyzing vibes & matching shows..."

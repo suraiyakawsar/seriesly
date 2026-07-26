@@ -5,17 +5,17 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client"; // Use browser client
 import {
-  Search,
-  Upload,
-  User,
-  Settings,
-  Menu,
-  X,
-  Sparkles,
-  Bell,
-  Tv,
-  List,
-} from "lucide-react";
+  LuSearch,
+  LuUpload,
+  LuUser,
+  LuSettings,
+  LuMenu,
+  LuX,
+  LuSparkles,
+  LuBell,
+  LuTv,
+  LuList,
+} from "react-icons/lu";
 
 import ThemeToggle from "./ThemeToggle";
 import LogoutButton from "./LogoutButton";
@@ -111,7 +111,7 @@ export default function NavbarClient({ initialUser }: NavbarClientProps) {
             type="button"
             className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-white/5 transition-all cursor-pointer"
           >
-            <Search className="w-4 h-4 text-[var(--accent)]" />
+            <LuSearch className="w-4 h-4 text-[var(--accent)]" />
             <span>Search</span>
             <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-semibold text-[var(--text-muted)] border border-[var(--border)] rounded">
               ⌘K
@@ -127,7 +127,7 @@ export default function NavbarClient({ initialUser }: NavbarClientProps) {
                 : "text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-white/5"
             }`}
           >
-            <List className="w-4 h-4" />
+            <LuList className="w-4 h-4" />
             <span>Lists</span>
           </Link>
 
@@ -161,7 +161,7 @@ export default function NavbarClient({ initialUser }: NavbarClientProps) {
                   className="relative p-2 rounded-full border border-[var(--border)] hover:border-[var(--accent)]/50 hover:bg-white/5 text-[var(--text-muted)] hover:text-[var(--text)] transition-all focus:outline-none"
                   title="Notifications"
                 >
-                  <Bell className="w-4 h-4" />
+                  <LuBell className="w-4 h-4" />
                   {unreadCount > 0 && (
                     <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-red-500 ring-2 ring-[var(--background)]" />
                   )}
@@ -194,7 +194,7 @@ export default function NavbarClient({ initialUser }: NavbarClientProps) {
                           className="px-4 py-2.5 hover:bg-white/5 transition-colors cursor-pointer"
                         >
                           <div className="flex items-start gap-2.5">
-                            <Tv className="w-4 h-4 text-[var(--accent)] shrink-0 mt-0.5" />
+                            <LuTv className="w-4 h-4 text-[var(--accent)] shrink-0 mt-0.5" />
                             <div className="space-y-0.5">
                               <p className="text-xs font-medium leading-tight">
                                 {item.title}
@@ -248,7 +248,7 @@ export default function NavbarClient({ initialUser }: NavbarClientProps) {
                       onClick={() => setIsDropdownOpen(false)}
                       className="flex items-center gap-2 px-4 py-2 text-sm hover:bg-[var(--accent)]/10 hover:text-[var(--accent)] transition-colors"
                     >
-                      <User className="w-4 h-4" />
+                      <LuUser className="w-4 h-4" />
                       Profile
                     </Link>
 
@@ -257,7 +257,7 @@ export default function NavbarClient({ initialUser }: NavbarClientProps) {
                       onClick={() => setIsDropdownOpen(false)}
                       className="flex items-center gap-2 px-4 py-2 text-sm hover:bg-[var(--accent)]/10 hover:text-[var(--accent)] transition-colors"
                     >
-                      <List className="w-4 h-4" />
+                      <LuList className="w-4 h-4" />
                       My Lists
                     </Link>
 
@@ -266,7 +266,7 @@ export default function NavbarClient({ initialUser }: NavbarClientProps) {
                       onClick={() => setIsDropdownOpen(false)}
                       className="flex items-center gap-2 px-4 py-2 text-sm hover:bg-[var(--accent)]/10 hover:text-[var(--accent)] transition-colors"
                     >
-                      <Settings className="w-4 h-4" />
+                      <LuSettings className="w-4 h-4" />
                       Settings
                     </Link>
 
@@ -290,7 +290,7 @@ export default function NavbarClient({ initialUser }: NavbarClientProps) {
                 href="/signup"
                 className="btn flex items-center gap-1.5 px-4 py-1.5 text-sm rounded-full bg-[var(--accent)] text-[var(--text)] font-medium hover:opacity-90 active:scale-95 transition-all shadow-sm"
               >
-                <Sparkles className="w-3.5 h-3.5" />
+                <LuSparkles className="w-3.5 h-3.5" />
                 <span>Sign up</span>
               </Link>
             </div>
@@ -305,9 +305,9 @@ export default function NavbarClient({ initialUser }: NavbarClientProps) {
             className="p-2 rounded-lg border border-[var(--border)] text-[var(--text)]"
           >
             {isMobileMenuOpen ? (
-              <X className="w-5 h-5" />
+              <LuX className="w-5 h-5" />
             ) : (
-              <Menu className="w-5 h-5" />
+              <LuMenu className="w-5 h-5" />
             )}
           </button>
         </div>
@@ -324,7 +324,7 @@ export default function NavbarClient({ initialUser }: NavbarClientProps) {
             className="w-full flex items-center justify-between px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card,#ffffff)] text-[var(--text-muted)] text-sm"
           >
             <span className="flex items-center gap-2">
-              <Search className="w-4 h-4 text-[var(--accent)]" />
+              <LuSearch className="w-4 h-4 text-[var(--accent)]" />
               Find a show...
             </span>
             <kbd className="px-1.5 py-0.5 text-[10px] border border-[var(--border)] rounded">
@@ -337,7 +337,7 @@ export default function NavbarClient({ initialUser }: NavbarClientProps) {
             onClick={() => setIsMobileMenuOpen(false)}
             className="flex items-center gap-3 py-2 text-base font-medium text-[var(--text-muted)] hover:text-[var(--accent)]"
           >
-            <List className="w-5 h-5" />
+            <LuList className="w-5 h-5" />
             <span>Lists</span>
           </Link>
 
@@ -346,7 +346,7 @@ export default function NavbarClient({ initialUser }: NavbarClientProps) {
             onClick={() => setIsMobileMenuOpen(false)}
             className="flex items-center gap-3 py-2 text-base font-medium text-[var(--text-muted)] hover:text-[var(--accent)]"
           >
-            <Upload className="w-5 h-5" />
+            <LuUpload className="w-5 h-5" />
             <span>Import</span>
           </Link>
 
@@ -366,7 +366,7 @@ export default function NavbarClient({ initialUser }: NavbarClientProps) {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="flex items-center gap-3 py-2 text-base font-medium"
               >
-                <User className="w-5 h-5" />
+                <LuUser className="w-5 h-5" />
                 Profile
               </Link>
               <Link
@@ -374,7 +374,7 @@ export default function NavbarClient({ initialUser }: NavbarClientProps) {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="flex items-center gap-3 py-2 text-base font-medium"
               >
-                <Settings className="w-5 h-5" />
+                <LuSettings className="w-5 h-5" />
                 Settings
               </Link>
               <div className="pt-2">
@@ -393,7 +393,7 @@ export default function NavbarClient({ initialUser }: NavbarClientProps) {
               <Link
                 href="/signup"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="w-full text-center py-2 text-sm font-medium bg-[var(--accent)] text-white rounded-lg"
+                className="w-full text-center py-2 text-sm font-medium bg-[var(--accent)] text-[var(--text)] rounded-lg"
               >
                 Sign up
               </Link>
