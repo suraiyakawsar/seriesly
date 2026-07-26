@@ -655,7 +655,7 @@ function ActivityRow({
   );
 }
 
-export function PosterThumb({
+function PosterThumb({
   title,
   posterPath,
 }: {
