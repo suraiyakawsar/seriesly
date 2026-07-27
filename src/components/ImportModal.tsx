@@ -48,9 +48,20 @@ export default function ImportModal({ isOpen, onClose }: ImportModalProps) {
         body: formData,
       });
 
-      const data = await res.json();
+      // const data = await res.json();
+      let data;
+
+      const contentType = res.headers.get("content-type");
+
+      if (contentType?.includes("application/json")) {
+        data = await res.json();
+      } else {
+        const text = await res.text();
+        throw new Error(text || "Server returned non-JSON response");
+      }
 
       if (!res.ok) throw new Error(data.error || "Import failed.");
+
 
       setMessage({
         type: "success",
@@ -86,12 +97,12 @@ export default function ImportModal({ isOpen, onClose }: ImportModalProps) {
             onClick={() => {
               setSource("tvtime");
               setFile(null);
+              setMessage(null);
             }}
-            className={`py-2 text-xs font-medium rounded-xl transition-all ${
-              source === "tvtime"
-                ? "bg-[var(--accent)] text-black font-semibold shadow-sm"
-                : "text-[var(--text)]/70 hover:text-[var(--text)]"
-            }`}
+            className={`py-2 text-xs font-medium rounded-xl transition-all ${source === "tvtime"
+              ? "bg-[var(--accent)] text-black font-semibold shadow-sm"
+              : "text-[var(--text)]/70 hover:text-[var(--text)]"
+              }`}
           >
             TVTime (CSV)
           </button>
@@ -100,12 +111,12 @@ export default function ImportModal({ isOpen, onClose }: ImportModalProps) {
             onClick={() => {
               setSource("mal");
               setFile(null);
+              setMessage(null);
             }}
-            className={`py-2 text-xs font-medium rounded-xl transition-all ${
-              source === "mal"
-                ? "bg-[var(--accent)] text-black font-semibold shadow-sm"
-                : "text-[var(--text)]/70 hover:text-[var(--text)]"
-            }`}
+            className={`py-2 text-xs font-medium rounded-xl transition-all ${source === "mal"
+              ? "bg-[var(--accent)] text-black font-semibold shadow-sm"
+              : "text-[var(--text)]/70 hover:text-[var(--text)]"
+              }`}
           >
             MyAnimeList
           </button>
@@ -166,11 +177,10 @@ export default function ImportModal({ isOpen, onClose }: ImportModalProps) {
 
           {message && (
             <p
-              className={`text-xs p-3 rounded-xl border ${
-                message.type === "success"
-                  ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-400"
-                  : "bg-rose-500/10 border-rose-500/20 text-rose-400"
-              }`}
+              className={`text-xs p-3 rounded-xl border ${message.type === "success"
+                ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-400"
+                : "bg-rose-500/10 border-rose-500/20 text-rose-400"
+                }`}
             >
               {message.text}
             </p>
@@ -197,3 +207,4 @@ export default function ImportModal({ isOpen, onClose }: ImportModalProps) {
     </div>
   );
 }
+

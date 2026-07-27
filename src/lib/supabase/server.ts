@@ -1,11 +1,8 @@
-import { createServerClient, type CookieOptions } from "@supabase/ssr";
+// lib/supabase/server.ts
+import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import type { CookieOptions } from "@supabase/ssr";
 
-// NOTE: this project is on Next.js 14 (params/cookies() are still sync here
-// and in middleware.ts). If you upgrade to Next.js 15+, `cookies()` becomes
-// async and this function — plus every `params` destructure in app/ and
-// app/api/ — needs `await`. Update both together or routes will silently
-// read stale/empty cookies.
 export function createClient() {
   const cookieStore = cookies();
 
@@ -14,22 +11,10 @@ export function createClient() {
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
       cookies: {
-        get(name: string) {
-          return cookieStore.get(name)?.value;
-        },
-        set(name: string, value: string, options: CookieOptions) {
-          try {
-            cookieStore.set({ name, value, ...options });
-          } catch {
-            // called from a Server Component; safe to ignore with middleware refresh
-          }
-        },
-        remove(name: string, options: CookieOptions) {
-          try {
-            cookieStore.set({ name, value: "", ...options });
-          } catch {}
-        },
+        get: (name: string) => cookieStore.get(name)?.value,
+        set: (name: string, value: string, options: CookieOptions) => { },
+        remove: (name: string, options: CookieOptions) => { },
       },
-    },
+    }
   );
 }

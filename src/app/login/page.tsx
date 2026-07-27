@@ -4,17 +4,13 @@ import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
+import { FaDiscord } from "react-icons/fa";
 
-// Only ever redirect to a same-site relative path — never trust `next`
-// enough to send someone off to an arbitrary external URL.
 function safeNextPath(raw: string | null): string {
   if (!raw || !raw.startsWith("/") || raw.startsWith("//")) return "/";
   return raw;
 }
 
-// useSearchParams() requires a Suspense boundary above it in the App Router
-// (otherwise the build errors/de-opts the whole page to client-only
-// rendering), so the actual form lives in LoginForm and this just wraps it.
 export default function LoginPage() {
   return (
     <Suspense fallback={null}>
@@ -34,11 +30,14 @@ function LoginForm() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setStatus("loading");
+
     const supabase = createClient();
+
     const { error } = await supabase.auth.signInWithPassword({
       email,
       password,
     });
+
     if (error) {
       setErrorMsg(error.message);
       setStatus("error");
@@ -48,49 +47,132 @@ function LoginForm() {
     router.refresh();
   }
 
+  async function handleDiscordSignIn() {
+    const supabase = createClient();
+    const redirectTo = `${window.location.origin}/auth/callback`;
+    console.log("📍 Sending redirect URI:", redirectTo);
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "discord",
+      options: { redirectTo },
+    });
+    if (error) {
+      setErrorMsg(error.message);
+      setStatus("error");
+    }
+  }
+
   return (
-    <div className="max-w-sm mx-auto pt-20">
-      <h1 className="font-display italic text-3xl mb-8">Log in</h1>
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <label className="block">
-          <span className="block text-xs uppercase tracking-wide text-[var(--text)] mb-1">
-            Email
-          </span>
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="input"
-          />
-        </label>
-        <label className="block">
-          <span className="block text-xs uppercase tracking-wide text-[var(--text)] mb-1">
-            Password
-          </span>
-          <input
-            type="password"
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="input"
-          />
-        </label>
-        {status === "error" && <p className="text-rose text-sm">{errorMsg}</p>}
-        <button
-          type="submit"
-          disabled={status === "loading"}
-          className="w-full py-2.5 rounded-full bg-[var(--accent)] font-medium hover:bg-[var(--accent)]-light transition-colors disabled:opacity-60"
-        >
-          {status === "loading" ? "Logging in…" : "Log in"}
-        </button>
-      </form>
-      <p className="mt-6 text-sm text-center text-[var(--text)]">
-        New here?{" "}
-        <Link href="/signup" className="text-[var(--accent)] hover:underline">
-          Create an account
-        </Link>
-      </p>
+    <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center px-4 py-12">
+      <div className="w-full max-w-md relative">
+        {/* Decorative blur orbs */}
+        <div className="absolute -top-20 -left-20 h-64 w-64 rounded-full bg-[var(--accent)] opacity-10 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-20 -right-20 h-64 w-64 rounded-full bg-purple-500 opacity-10 blur-3xl pointer-events-none" />
+
+        {/* Card */}
+        <div className="relative rounded-3xl border border-[var(--border)] bg-[var(--surface)]/80 backdrop-blur-sm p-8 shadow-2xl">
+          <div className="text-center space-y-2">
+            <h1 className="text-4xl md:text-5xl font-display italic tracking-tight bg-gradient-to-r from-[var(--accent)] to-yellow-400 bg-clip-text text-transparent">
+              Welcome back
+            </h1>
+            <p className="text-sm text-[var(--text)]/60">
+              Log in to your SerieslyBro. account
+            </p>
+          </div>
+
+          {/* Discord Button */}
+          <button
+            onClick={handleDiscordSignIn}
+            className="mt-8 w-full flex items-center justify-center gap-3 py-3 rounded-full bg-[#5865F2] text-white font-medium hover:bg-[#4752C4] transition-all duration-300 shadow-lg hover:shadow-[0_0_30px_rgba(88,101,242,0.3)] group"
+          >
+            <FaDiscord className="text-xl group-hover:scale-110 transition-transform" />
+            <span>Continue with Discord</span>
+          </button>
+
+          {/* Divider */}
+          <div className="relative my-6">
+            <div className="absolute inset-0 flex items-center">
+              <div className="w-full border-t border-[var(--border)]/60" />
+            </div>
+            <div className="relative flex justify-center">
+              <span className="bg-[var(--surface)] px-4 text-xs uppercase tracking-wider text-[var(--text)]/40">
+                Or use email
+              </span>
+            </div>
+          </div>
+
+          {/* Email Form */}
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text)]/60 mb-1">
+                Email
+              </label>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="input w-full transition-all focus:ring-2 focus:ring-[var(--accent)]/50"
+                placeholder="you@example.com"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text)]/60 mb-1">
+                Password
+              </label>
+              <input
+                type="password"
+                required
+                minLength={6}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="input w-full transition-all focus:ring-2 focus:ring-[var(--accent)]/50"
+                placeholder="••••••••"
+              />
+            </div>
+
+            {/* Forgot password? */}
+            <div className="text-right">
+              <Link
+                href="/reset-password"
+                className="text-xs text-[var(--text)]/50 hover:text-[var(--accent)] transition-colors"
+              >
+                Forgot password?
+              </Link>
+            </div>
+
+            {status === "error" && (
+              <div className="rounded-xl bg-rose-500/10 border border-rose-500/20 p-3 text-rose-400 text-sm">
+                {errorMsg}
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={status === "loading"}
+              className="w-full py-3 rounded-full bg-gradient-to-r from-[var(--accent)] to-yellow-400 text-black font-semibold shadow-lg hover:shadow-[0_0_30px_rgba(var(--accent-rgb),0.3)] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-60 disabled:hover:scale-100"
+            >
+              {status === "loading" ? (
+                <span className="flex items-center justify-center gap-2">
+                  <svg className="animate-spin h-4 w-4 text-black" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                  </svg>
+                  Logging in…
+                </span>
+              ) : (
+                "Log in"
+              )}
+            </button>
+          </form>
+
+          <p className="mt-6 text-sm text-center text-[var(--text)]/60">
+            New here?{" "}
+            <Link href="/signup" className="text-[var(--accent)] font-semibold hover:underline transition-colors">
+              Create an account
+            </Link>
+          </p>
+        </div>
+      </div>
     </div>
   );
 }

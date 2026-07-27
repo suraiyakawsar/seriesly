@@ -80,6 +80,7 @@ export default async function ProfilePage() {
     .select("*", { count: "exact", head: true })
     .eq("user_id", user.id);
 
+
   // Fetch recent episode progress with explicit foreign key relation
   const { data: allProgress } = await supabase
     .from("episode_progress")
@@ -102,6 +103,7 @@ export default async function ProfilePage() {
   const progressRows = (allProgress ?? []) as unknown as EpisodeRow[];
   const safeTotalEpisodes = totalEpisodes ?? 0;
   const lists = (userLists ?? []) as ListRow[];
+  // const totalTracked = (episodeCount ?? 0) + (showCount ?? 0);
 
   const episodeCountByShow = new Map<number, number>();
   for (const row of progressRows) {
