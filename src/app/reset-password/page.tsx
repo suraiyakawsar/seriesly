@@ -88,7 +88,7 @@ export default function ResetPasswordPage() {
                         <button
                             type="submit"
                             disabled={status === "loading"}
-                            className="w-full py-3 rounded-full bg-gradient-to-r from-[var(--accent)] to-yellow-400 text-black font-semibold shadow-lg hover:shadow-[0_0_30px_rgba(var(--accent-rgb),0.3)] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-60 disabled:hover:scale-100"
+                            className="w-full py-3 rounded-full bg-gradient-to-r from-[var(--accent)] to-yellow-400 text-[var(--text)] font-semibold shadow-lg hover:shadow-[0_0_30px_rgba(var(--accent-rgb),0.3)] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-60 disabled:hover:scale-100"
                         >
                             {status === "loading" ? "Sending..." : "Send reset link"}
                         </button>

@@ -24,7 +24,7 @@ export default function RemoveShowButton({
       onClick={handleRemove}
       disabled={isPending}
       title="Remove from list"
-      className="p-1.5 rounded-full bg-black/60 hover:bg-rose-600 text-white transition-colors text-xs backdrop-blur-md"
+      className="p-1.5 rounded-full bg-black/60 hover:bg-rose-600 text-[var(--text)] transition-colors text-xs backdrop-blur-md"
     >
       ✕
     </button>

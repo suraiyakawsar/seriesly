@@ -80,7 +80,7 @@ export default function EditListModalButton({
                 <button
                   type="submit"
                   disabled={!name.trim() || isPending}
-                  className="px-5 py-2 rounded-xl bg-[var(--accent)] text-black text-xs font-semibold disabled:opacity-50"
+                  className="px-5 py-2 rounded-xl bg-[var(--accent)] text-[var(--text)] text-xs font-semibold disabled:opacity-50"
                 >
                   {isPending ? "Saving..." : "Save Changes"}
                 </button>

@@ -47,7 +47,7 @@ export default function DeleteListButton({
           type="button"
           onClick={handleDelete}
           disabled={isPending}
-          className="text-[10px] font-mono px-2 py-1 rounded-md bg-rose-500 text-white hover:bg-rose-600 disabled:opacity-50"
+          className="text-[10px] font-mono px-2 py-1 rounded-md bg-rose-500 text-[var(--text)] hover:bg-rose-600 disabled:opacity-50"
         >
           {isPending ? "Deleting..." : "Confirm"}
         </button>

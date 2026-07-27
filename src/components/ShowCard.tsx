@@ -114,11 +114,10 @@ export default function ShowCard({
         aria-label={
           isSaved ? "Remove from Plan to Watch" : "Add to Plan to Watch"
         }
-        className={`absolute top-2 right-2 flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur-md transition-all ${
-          isSaved
-            ? "border-amber-400 bg-amber-400 text-black shadow-md scale-105"
-            : "border-white/20 bg-black/40 text-white hover:bg-black/70"
-        } ${isPending ? "opacity-50 cursor-not-allowed" : ""}`}
+        className={`absolute top-2 right-2 flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur-md transition-all ${isSaved
+          ? "border-amber-400 bg-amber-400 text-[var(--text)] shadow-md scale-105"
+          : "border-white/20 bg-black/40 text-[var(--text)] hover:bg-black/70"
+          } ${isPending ? "opacity-50 cursor-not-allowed" : ""}`}
       >
         {isSaved ? "★" : "+"}
       </button>

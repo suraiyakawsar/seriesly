@@ -100,7 +100,7 @@ export default function ImportModal({ isOpen, onClose }: ImportModalProps) {
               setMessage(null);
             }}
             className={`py-2 text-xs font-medium rounded-xl transition-all ${source === "tvtime"
-              ? "bg-[var(--accent)] text-black font-semibold shadow-sm"
+              ? "bg-[var(--accent)] text-[var(--text)] font-semibold shadow-sm"
               : "text-[var(--text)]/70 hover:text-[var(--text)]"
               }`}
           >
@@ -114,7 +114,7 @@ export default function ImportModal({ isOpen, onClose }: ImportModalProps) {
               setMessage(null);
             }}
             className={`py-2 text-xs font-medium rounded-xl transition-all ${source === "mal"
-              ? "bg-[var(--accent)] text-black font-semibold shadow-sm"
+              ? "bg-[var(--accent)] text-[var(--text)] font-semibold shadow-sm"
               : "text-[var(--text)]/70 hover:text-[var(--text)]"
               }`}
           >
@@ -197,7 +197,7 @@ export default function ImportModal({ isOpen, onClose }: ImportModalProps) {
             <button
               type="submit"
               disabled={isImporting}
-              className="px-5 py-2 rounded-xl bg-[var(--accent)] text-black text-xs font-semibold disabled:opacity-50"
+              className="px-5 py-2 rounded-xl bg-[var(--accent)] text-[var(--text)] text-xs font-semibold disabled:opacity-50"
             >
               {isImporting ? "Importing…" : "Start Import"}
             </button>

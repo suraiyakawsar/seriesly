@@ -187,7 +187,7 @@ export default function RouletteWheel({
         type="button"
         onClick={spin}
         disabled={safeItems.length === 0 || externalSpinning}
-        className="rounded-full bg-[var(--accent)] px-6 py-2.5 text-sm font-medium text-black shadow-md transition-all hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 hover:shadow-lg"
+        className="rounded-full bg-[var(--accent)] px-6 py-2.5 text-sm font-medium text-[var(--text)] shadow-md transition-all hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 hover:shadow-lg"
       >
         {externalSpinning ? "Spinning..." : "🎰 Spin"}
       </button>

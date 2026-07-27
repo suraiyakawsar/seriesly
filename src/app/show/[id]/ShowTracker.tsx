@@ -409,11 +409,10 @@ export default function ShowTracker({
             key={opt.value}
             onClick={() => handleStatusChange(opt.value)}
             disabled={statusPending}
-            className={`text-sm px-4 py-1.5 rounded-full border transition-all ${
-              status === opt.value
-                ? "bg-[var(--accent)] text-black border-transparent font-medium"
+            className={`text-sm px-4 py-1.5 rounded-full border transition-all ${status === opt.value
+                ? "bg-[var(--accent)] text-[var(--text)] border-transparent font-medium"
                 : "border-[var(--border)] hover:border-white/40"
-            }`}
+              }`}
           >
             {statusPending && status === opt.value ? "Saving…" : opt.label}
           </button>
@@ -422,11 +421,10 @@ export default function ShowTracker({
         <button
           onClick={handleFavoriteToggle}
           disabled={favoritePending}
-          className={`text-sm px-4 py-1.5 rounded-full border transition-all flex items-center gap-1.5 ${
-            isFavorite
+          className={`text-sm px-4 py-1.5 rounded-full border transition-all flex items-center gap-1.5 ${isFavorite
               ? "bg-rose/20 border-rose/50 text-rose"
               : "border-[var(--border)] hover:border-rose/40"
-          }`}
+            }`}
         >
           <span>{isFavorite ? "♥" : "♡"}</span>
           {favoritePending ? "Saving…" : isFavorite ? "Favorited" : "Favorite"}
@@ -502,11 +500,10 @@ export default function ShowTracker({
               <button
                 key={season.season_number}
                 onClick={() => setActiveSeason(season.season_number)}
-                className={`text-sm px-4 py-1.5 rounded-full border transition-all ${
-                  activeSeason === season.season_number
+                className={`text-sm px-4 py-1.5 rounded-full border transition-all ${activeSeason === season.season_number
                     ? "bg-[var(--card)] font-medium border-[var(--accent)] text-[var(--accent)]"
                     : "border-transparent opacity-70 hover:opacity-100"
-                }`}
+                  }`}
               >
                 Season {season.season_number}
               </button>
@@ -557,11 +554,10 @@ export default function ShowTracker({
                 <button
                   onClick={() => handleToggle(activeSeason, ep.episode_number)}
                   disabled={isPending}
-                  className={`text-xs px-3.5 py-1.5 rounded-full border transition-all shrink-0 ${
-                    isWatched
+                  className={`text-xs px-3.5 py-1.5 rounded-full border transition-all shrink-0 ${isWatched
                       ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
                       : "border-[var(--border)] hover:border-emerald-500/50"
-                  }`}
+                    }`}
                 >
                   {isPending
                     ? "Saving…"

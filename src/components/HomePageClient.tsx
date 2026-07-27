@@ -362,49 +362,15 @@ export default function HomePageClient({
             what to watch, consider fueling its development with a coffee.
           </p>
 
-          {/* Amount Selector – now labelled as "Pick your vibe"
-          <div className="mt-8">
-            <p className="text-xs uppercase tracking-widest text-white/30 mb-3">
-              Pick your vibe
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              {[3, 5, 10].map((amount) => (
-                <button
-                  key={amount}
-                  type="button"
-                  onClick={() => setSelectedCoffeeAmount(amount)}
-                  className={`group relative rounded-2xl border px-6 py-2.5 text-sm font-semibold transition-all duration-200 ${
-                    selectedCoffeeAmount === amount
-                      ? "border-[var(--accent)] bg-[var(--accent)] text-black shadow-[0_0_20px_rgba(var(--accent-rgb),0.3)] scale-105"
-                      : "border-white/20 bg-white/5 text-white/80 hover:border-white/40 hover:bg-white/10 hover:scale-105"
-                  }`}
-                >
-                  ${amount}
-                  {selectedCoffeeAmount === amount && (
-                    <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-green-400 text-[10px] text-black">
-                      ✓
-                    </span>
-                  )}
-                </button>
-              ))}
-            </div>
-          </div> */}
-
-          {/* Impact message – playful feedback
-          <p className="mt-4 text-xs text-white/50">
-            {selectedCoffeeAmount === 1 && "☕ A quick pick‑me‑up"}
-            {selectedCoffeeAmount === 5 && "☕☕ That’s a solid brew"}
-            {selectedCoffeeAmount === 10 && "☕☕☕ You’re a legend!"}
-          </p> */}
 
           {/* Main CTA – updated for Ko‑fi */}
           <a
             href="https://ko-fi.com/suraiyakawsar"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[var(--accent)] to-yellow-400 px-8 py-4 text-sm font-semibold text-black shadow-lg transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(var(--accent-rgb),0.4)] active:scale-[0.97] relative overflow-hidden group"
+            className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[var(--accent)] to-yellow-400 px-8 py-4 text-sm font-semibold text-[var(--text)] shadow-lg transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(var(--accent-rgb),0.4)] active:scale-[0.97] relative overflow-hidden group"
           >
-            <span className="relative z-10 flex items-center gap-2 text-black group-hover:text-white transition-colors duration-300">
+            <span className="relative z-10 flex items-center gap-2 text-[var(--text)] group-hover:text-[var(--accent)] transition-colors duration-300">
               <span>☕ Buy me a coffee on Ko‑fi</span>
               <span className="text-xs opacity-75 transition-transform duration-300 group-hover:translate-x-1">
                 →
@@ -574,11 +540,10 @@ function DiscoveryCarousel({
                     show,
                   )
                 }
-                className={`w-full rounded-full border px-3 py-2 text-xs font-medium transition-all ${
-                  isAdded
-                    ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400 cursor-default"
-                    : "border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                }`}
+                className={`w-full rounded-full border px-3 py-2 text-xs font-medium transition-all ${isAdded
+                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400 cursor-default"
+                  : "border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  }`}
               >
                 {isAdded ? "In Pool" : "Add to wheel"}
               </button>

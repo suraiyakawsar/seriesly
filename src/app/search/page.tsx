@@ -108,11 +108,10 @@ export default function SearchPage() {
             setSelectedGenre(null);
             setResults([]); // Clear existing results when toggling modes
           }}
-          className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium transition-all cursor-pointer ${
-            isVibeSearch
-              ? "bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md scale-105"
-              : "border border-[var(--border)] bg-[var(--card,#ffffff)] text-[var(--text-muted)] hover:text-[var(--text)]"
-          }`}
+          className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium transition-all cursor-pointer ${isVibeSearch
+            ? "bg-gradient-to-r from-purple-600 to-indigo-600 text-[var(--text)] shadow-md scale-105"
+            : "border border-[var(--border)] bg-[var(--card,#ffffff)] text-[var(--text-muted)] hover:text-[var(--text)]"
+            }`}
         >
           <LuSparkles
             className={`w-3.5 h-3.5 ${isVibeSearch ? "animate-pulse" : ""}`}
@@ -138,7 +137,7 @@ export default function SearchPage() {
           />
           <button
             type="submit"
-            className="absolute right-2 px-5 py-2 rounded-full bg-[var(--accent)] text-white text-xs font-medium hover:opacity-90 transition-all shrink-0 cursor-pointer"
+            className="absolute right-2 px-5 py-2 rounded-full bg-[var(--accent)] text-[var(--text)] text-xs font-medium hover:opacity-90 transition-all shrink-0 cursor-pointer"
           >
             {isVibeSearch ? "Find Vibes" : "Search"}
           </button>
@@ -169,11 +168,10 @@ export default function SearchPage() {
                   key={g.id}
                   type="button"
                   onClick={() => toggleGenre(g.id)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
-                    isSelected
-                      ? "bg-[var(--accent)] text-white shadow-xs"
-                      : "border border-[var(--border)] bg-[var(--card,#ffffff)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--accent)]/50"
-                  }`}
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${isSelected
+                    ? "bg-[var(--accent)] text-[var(--text)] shadow-xs"
+                    : "border border-[var(--border)] bg-[var(--card,#ffffff)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--accent)]/50"
+                    }`}
                 >
                   {g.name}
                 </button>

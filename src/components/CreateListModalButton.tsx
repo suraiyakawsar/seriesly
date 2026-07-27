@@ -35,7 +35,7 @@ export default function CreateListModalButton() {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="px-5 py-2.5 rounded-full bg-[var(--accent)] text-black text-xs font-semibold hover:opacity-90 transition-opacity"
+        className="px-5 py-2.5 rounded-full bg-[var(--accent)] text-[var(--text)] text-xs font-semibold hover:opacity-90 transition-opacity"
       >
         + Create New List
       </button>
@@ -99,7 +99,7 @@ export default function CreateListModalButton() {
                 <button
                   type="submit"
                   disabled={!name.trim() || isPending}
-                  className="px-5 py-2 rounded-xl bg-[var(--accent)] text-black text-xs font-semibold disabled:opacity-50"
+                  className="px-5 py-2 rounded-xl bg-[var(--accent)] text-[var(--text)] text-xs font-semibold disabled:opacity-50"
                 >
                   {isPending ? "Creating..." : "Create List"}
                 </button>

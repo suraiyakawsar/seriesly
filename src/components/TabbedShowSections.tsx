@@ -69,11 +69,10 @@ export default function TabbedShowSections({
           <button
             key={tab.key}
             onClick={() => handleTabChange(tab.key)}
-            className={`px-4 py-2 rounded-full text-xs font-medium transition-all duration-200 cursor-pointer ${
-              activeTab === tab.key
-                ? "bg-[var(--accent)] text-black font-semibold shadow-sm"
-                : "bg-[var(--card)] text-[var(--text)] border border-[var(--border)] hover:bg-[var(--surface)]"
-            }`}
+            className={`px-4 py-2 rounded-full text-xs font-medium transition-all duration-200 cursor-pointer ${activeTab === tab.key
+              ? "bg-[var(--accent)] text-[var(--text)] font-semibold shadow-sm"
+              : "bg-[var(--card)] text-[var(--text)] border border-[var(--border)] hover:bg-[var(--surface)]"
+              }`}
           >
             {tab.label} ({tab.data.length})
           </button>
@@ -139,11 +138,10 @@ export default function TabbedShowSections({
             <button
               key={pageNum}
               onClick={() => setCurrentPage(pageNum)}
-              className={`min-w-[32px] h-8 rounded-lg text-xs font-mono font-medium transition-all cursor-pointer ${
-                currentPage === pageNum
-                  ? "bg-[var(--accent)] text-black font-bold shadow-sm"
-                  : "bg-[var(--card)] text-[var(--text)] border border-[var(--border)] hover:bg-[var(--surface)]"
-              }`}
+              className={`min-w-[32px] h-8 rounded-lg text-xs font-mono font-medium transition-all cursor-pointer ${currentPage === pageNum
+                ? "bg-[var(--accent)] text-[var(--text)] font-bold shadow-sm"
+                : "bg-[var(--card)] text-[var(--text)] border border-[var(--border)] hover:bg-[var(--surface)]"
+                }`}
             >
               {pageNum}
             </button>

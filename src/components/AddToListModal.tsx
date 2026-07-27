@@ -144,11 +144,10 @@ export default function AddToListModal({
                 key={list.id}
                 type="button"
                 onClick={() => handleToggleList(list)}
-                className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl border text-sm font-medium transition-colors ${
-                  list.hasShow
+                className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl border text-sm font-medium transition-colors ${list.hasShow
                     ? "border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent)]"
                     : "border-[var(--border)] bg-[var(--bg)] hover:border-[var(--text)]/30"
-                }`}
+                  }`}
               >
                 <span>{list.name}</span>
                 <span>{list.hasShow ? "✓" : "+"}</span>
@@ -172,7 +171,7 @@ export default function AddToListModal({
           <button
             type="submit"
             disabled={!newListName.trim() || isCreating}
-            className="h-10 px-4 rounded-xl bg-[var(--accent)] text-black text-xs font-semibold disabled:opacity-50"
+            className="h-10 px-4 rounded-xl bg-[var(--accent)] text-[var(--text)] text-xs font-semibold disabled:opacity-50"
           >
             Create
           </button>

@@ -1,140 +1,3 @@
-// "use client";
-
-// import { useState } from "react";
-// import { useRouter } from "next/navigation";
-// import Link from "next/link";
-// import { createClient } from "@/lib/supabase/client";
-// import { FaDiscord } from "react-icons/fa";
-
-// export default function SignupPage() {
-//   const [email, setEmail] = useState("");
-//   const [password, setPassword] = useState("");
-//   const [status, setStatus] = useState<"idle" | "loading" | "sent" | "error">(
-//     "idle",
-//   );
-//   const [errorMsg, setErrorMsg] = useState("");
-//   const router = useRouter();
-
-//   async function handleSubmit(e: React.FormEvent) {
-//     e.preventDefault();
-//     setStatus("loading");
-//     const supabase = createClient();
-//     const { error } = await supabase.auth.signUp({ email, password });
-//     if (error) {
-//       setErrorMsg(error.message);
-//       setStatus("error");
-//       return;
-//     }
-//     setStatus("sent");
-//   }
-
-//   async function handleDiscordSignIn() {
-//     const supabase = createClient();
-//     const { error } = await supabase.auth.signInWithOAuth({
-//       provider: "discord",
-//       options: {
-//         redirectTo: `${window.location.origin}/auth/callback`,
-//       },
-//     });
-//     if (error) {
-//       setErrorMsg(error.message);
-//       setStatus("error");
-//     }
-//   }
-
-//   if (status === "sent") {
-//     return (
-//       <div className="max-w-sm mx-auto pt-24 text-center">
-//         <h1 className="font-display italic text-2xl mb-3">Check your inbox</h1>
-//         <p className="text-sm text-[var(--text)]">
-//           We sent a confirmation link to {email}. Click it, then come back and
-//           log in.
-//         </p>
-//       </div>
-//     );
-//   }
-
-//   return (
-//     <div className="max-w-sm mx-auto pt-20">
-//       <h1 className="font-display italic text-3xl mb-8 ">Create an account</h1>
-
-//       {/* Discord Button */}
-//       <button
-//         onClick={handleDiscordSignIn}
-//         className="w-full flex items-center justify-center gap-3 py-2.5 rounded-full bg-[#5865F2] text-white font-medium hover:bg-[#4752C4] transition-colors"
-//       >
-//         <FaDiscord />
-//         Sign up with Discord
-//       </button>
-
-//       {/* Divider */}
-//       <div className="relative my-6">
-//         <div className="absolute inset-0 flex items-center">
-//           <div className="w-full border-t border-[var(--border)]" />
-//         </div>
-//         <div className="relative flex justify-center text-xs uppercase">
-//           <span className="bg-[var(--bg)] px-2 text-[var(--text)]/50">
-//             Or continue with email
-//           </span>
-//         </div>
-//       </div>
-
-//       <form onSubmit={handleSubmit} className="space-y-4">
-//         <Field label="Email">
-//           <input
-//             type="email"
-//             required
-//             value={email}
-//             onChange={(e) => setEmail(e.target.value)}
-//             className="input"
-//           />
-//         </Field>
-//         <Field label="Password">
-//           <input
-//             type="password"
-//             required
-//             minLength={6}
-//             value={password}
-//             onChange={(e) => setPassword(e.target.value)}
-//             className="input"
-//           />
-//         </Field>
-//         {status === "error" && <p className="text-rose text-sm">{errorMsg}</p>}
-//         <button
-//           type="submit"
-//           disabled={status === "loading"}
-//           className="w-full py-2.5 rounded-full bg-[var(--accent)] text-[var(--text)] font-medium hover:bg-[var(--accent)]/80 transition-colors disabled:opacity-60"
-//         >
-//           {status === "loading" ? "Creating account…" : "Sign up"}
-//         </button>
-//       </form>
-//       <p className="mt-6 text-sm text-center text-[var(--text)]">
-//         Already have an account?{" "}
-//         <Link href="/login" className="text-[var(--accent)] hover:underline">
-//           Log in
-//         </Link>
-//       </p>
-//     </div>
-//   );
-// }
-
-// function Field({
-//   label,
-//   children,
-// }: {
-//   label: string;
-//   children: React.ReactNode;
-// }) {
-//   return (
-//     <label className="block">
-//       <span className="block text-xs uppercase tracking-wide text-[var(--text)] mb-1">
-//         {label}
-//       </span>
-//       {children}
-//     </label>
-//   );
-// }
-
 "use client";
 
 import { useState } from "react";
@@ -228,7 +91,7 @@ export default function SignupPage() {
           {/* Discord Button */}
           <button
             onClick={handleDiscordSignIn}
-            className="mt-8 w-full flex items-center justify-center gap-3 py-3 rounded-full bg-[#5865F2] text-white font-medium hover:bg-[#4752C4] transition-all duration-300 shadow-lg hover:shadow-[0_0_30px_rgba(88,101,242,0.3)] group"
+            className="mt-8 w-full flex items-center justify-center gap-3 py-3 rounded-full bg-[#5865F2] text-[var(--text)] font-medium hover:bg-[#4752C4] transition-all duration-300 shadow-lg hover:shadow-[0_0_30px_rgba(88,101,242,0.3)] group"
           >
             <FaDiscord className="text-xl group-hover:scale-110 transition-transform" />
             <span>Continue with Discord</span>
@@ -288,12 +151,12 @@ export default function SignupPage() {
             <button
               type="submit"
               disabled={status === "loading"}
-              className="w-full py-3 rounded-full bg-gradient-to-r from-[var(--accent)] to-yellow-400 text-black font-semibold shadow-lg hover:shadow-[0_0_30px_rgba(var(--accent-rgb),0.3)] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-60 disabled:hover:scale-100"
+              className="w-full py-3 rounded-full bg-gradient-to-r from-[var(--accent)] to-yellow-400 text-[var(--text)] font-semibold shadow-lg hover:shadow-[0_0_30px_rgba(var(--accent-rgb),0.3)] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-60 disabled:hover:scale-100"
             >
               {status === "loading" ? (
                 <span className="flex items-center justify-center gap-2">
                   <svg
-                    className="animate-spin h-4 w-4 text-black"
+                    className="animate-spin h-4 w-4 text-[var(--text)]"
                     viewBox="0 0 24 24"
                   >
                     <circle

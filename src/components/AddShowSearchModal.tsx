@@ -69,7 +69,7 @@ export default function AddShowSearchModal({ listId }: { listId: string }) {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="px-4 py-2 rounded-full bg-[var(--accent)] text-black text-xs font-semibold hover:opacity-90 transition-opacity"
+        className="px-4 py-2 rounded-full bg-[var(--accent)] text-[var(--text)] text-xs font-semibold hover:opacity-90 transition-opacity"
       >
         + Add Shows
       </button>
@@ -154,7 +154,7 @@ export default function AddShowSearchModal({ listId }: { listId: string }) {
                       type="button"
                       disabled={addingId === item.id}
                       onClick={() => handleAdd(item)}
-                      className="px-3 py-1.5 rounded-lg bg-[var(--accent)] text-black text-xs font-medium disabled:opacity-50"
+                      className="px-3 py-1.5 rounded-lg bg-[var(--accent)] text-[var(--text)] text-xs font-medium disabled:opacity-50"
                     >
                       {addingId === item.id ? "Adding..." : "+ Add"}
                     </button>

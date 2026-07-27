@@ -366,7 +366,7 @@ export default async function ProfilePage() {
                       title={show.title ?? "Untitled"}
                       posterPath={show.poster_path ?? null}
                       rating={Number(row.rating ?? 0)}
-                      status={row.watch_status ?? null}
+                    // status={row.watch_status ?? null}
                     />
                   );
                 })}
@@ -671,13 +671,13 @@ function RatedShowRow({
   title,
   posterPath,
   rating,
-  status,
+  // status,
 }: {
   tmdbId: number;
   title: string;
   posterPath: string | null;
   rating: number;
-  status: string | null;
+  // status: string | null;
 }) {
   return (
     <Link
